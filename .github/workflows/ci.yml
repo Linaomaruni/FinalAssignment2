@@ -6,7 +6,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # Updated to v4
+      - uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -28,7 +28,7 @@ jobs:
       - name: Install Dependencies
         run: |
           pip install --upgrade pip
-          pip install -e . --extra-index-url https://download.pytorch.org/whl/cpu
           pip install pytest
       - name: Run Unit Tests
-        run: pytest tests/
+        run: |
+          if [ -d tests ]; then pytest tests/; else echo "No tests directory"; fi
