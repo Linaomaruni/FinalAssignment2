@@ -12,8 +12,8 @@
 export PORT=$(shuf -i 10000-60000 -n 1)
 export CONTAINER_PATH="/projects/2/managed_datasets/containers/vllm/cuda-13.0-vllm.sif"
 MODEL="Qwen/Qwen3-4B-AWQ"
-INPUT_FILE="./data/example_reports.jsonl"
-OUTPUT_FILE="./data/results_${SLURM_JOB_ID}.jsonl"
+INPUT_FILE="./data/tcga_decoder_input.jsonl" #aangepast
+OUTPUT_FILE="./data/tcga_decoder_output.jsonl" 
 MODE="no_think" 
 CONCURRENCY=8
 
@@ -44,7 +44,7 @@ apptainer exec --nv -B "$PWD" "$CONTAINER_PATH" \
   python3 python_scripts/batch_inference_decoder.py \
   --input "$INPUT_FILE" \
   --output "$OUTPUT_FILE" \
-  --temperature 0.7 \
+  --temperature 0.4 \
   --port $PORT \
   --mode "$MODE" \
   --concurrency $CONCURRENCY
