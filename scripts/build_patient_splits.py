@@ -20,7 +20,7 @@ def main():
     embedding_pids = set(embeddings.keys())
 
     # Load reports (pid field)
-    report_pids = set()   # <-- DIT ONTBRAK
+    report_pids = set()  # <-- DIT ONTBRAK
     with open(f"{TCGA_DIR}/tcga_reports.jsonl") as f:
         for line in f:
             obj = json.loads(line)

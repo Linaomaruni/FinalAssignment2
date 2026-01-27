@@ -28,8 +28,7 @@ jobs:
       - name: Install Dependencies
         run: |
           pip install --upgrade pip
-          # CPU-only saves space and prevents OOM errors in CI
-          pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-          pip install pytest -e .
+          pip install -e . --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install pytest
       - name: Run Unit Tests
         run: pytest tests/
