@@ -1,0 +1,23 @@
+run_name: "baseline-vision-real"
+seed: 42
+
+data:
+  # REAL DATA PATHS ON SNELLIUS
+  visual_embeddings_path: "data/tcga_titan_embeddings.pkl"  
+  text_embeddings_path: "data/tcga_text_embeddings.pkl"   # Needed for loader, ignored by model
+  labels_path: "data/tcga_patient_to_cancer_type.csv"
+  splits_dir: "data/splits"
+  label_mapping: "data/label_mapping.json"
+
+model:
+  modality: "vision"    # <--- Key setting
+  visual_dim: 768
+  text_dim: 0           # Vision only
+  hidden_dim: 256
+  num_classes: 32
+  dropout: 0.2
+
+training:
+  epochs: 20
+  batch_size: 64        # Increased for real run
+  learning_rate: 0.0001 # Slightly lower for stability
