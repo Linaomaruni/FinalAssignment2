@@ -1,22 +1,16 @@
-import yaml
 import argparse
-import pickle
-import numpy as np
-import pandas as pd
 from pathlib import Path
-
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
-
-from sklearn.metrics import f1_score, confusion_matrix
-from sklearn.preprocessing import LabelEncoder
 
 import mlflow
 import mlflow.pytorch
-
+import numpy as np
+import torch
+import torch.nn as nn
+import yaml
 from dataset import TCGAMultimodalDataset
 from model import LateFusionMLP
+from sklearn.metrics import confusion_matrix, f1_score
+from torch.utils.data import DataLoader
 
 
 def load_config(path):

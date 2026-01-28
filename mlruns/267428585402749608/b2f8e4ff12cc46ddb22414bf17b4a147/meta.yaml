@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jettejohannadw/FinalAssignment2/mlruns/267428585402749608/b2f8e4ff12cc46ddb22414bf17b4a147/artifacts
+end_time: 1769600262244
+entry_point_name: ''
+experiment_id: '267428585402749608'
+lifecycle_stage: active
+run_id: b2f8e4ff12cc46ddb22414bf17b4a147
+run_name: local-mock-run
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769600261109
+status: 3
+tags: []
+user_id: jettejohannadw
